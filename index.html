@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* FLOATING LAYER (IMPORTANT FIX) */
+#floating-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* PAGES */
+.page {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+}
+
+.active {
+    display: flex;
+}
+
+/* INPUT */
+input {
+    padding: 12px;
+    font-size: 18px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: red;
+    color: white;
+}
+
+/* TEDDY */
+.teddy-heart {
+    font-size: 100px;
+    cursor: pointer;
+}
+
+/* FLOAT ELEMENT */
+.float {
+    position: absolute;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* MESSAGE */
+.message {
+    display: none;
+    font-size: 24px;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING BACKGROUND -->
+<div id="floating-container"></div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h2>Enter Your DOB 💌</h2>
+    <input type="password" id="dob">
+    <button onclick="checkDOB()">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h2>Enter Name of Your Love ❤️</h2>
+    <input type="text" id="name">
+    <button onclick="goNext()">Continue</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="teddy-heart" onclick="explodeHeart()">🧸❤️</div>
+    <div id="msg" class="message"></div>
+</div>
+
+<script>
+
+let loveName = "";
+
+/* DOB */
+function checkDOB() {
+    if (document.getElementById("dob").value === "22051995") {
+        page1.classList.remove("active");
+        page2.classList.add("active");
+    } else {
+        alert("Wrong DOB 💔");
+    }
+}
+
+/* NAME */
+function goNext() {
+    loveName = document.getElementById("name").value;
+
+    if (loveName.trim() === "") {
+        alert("Enter a name ❤️");
+        return;
+    }
+
+    page2.classList.remove("active");
+    page3.classList.add("active");
+}
+
+/* HEART EXPLOSION */
+function explodeHeart() {
+    let container = document.getElementById("floating-container");
+
+    for (let i = 0; i < 25; i++) {
+        let h = document.createElement("div");
+        h.innerHTML = "💖";
+        h.className = "float";
+
+        h.style.left = "50%";
+        h.style.top = "50%";
+        h.style.fontSize = "20px";
+        h.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+
+        container.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+    }
+
+    let msg = document.getElementById("msg");
+    msg.innerHTML = `
+        I Love You SANDEEP 💖 <br><br>
+        You are my everything ❤️<br>
+        My forever and always 💕<br><br>
+        Yours forever 💍
+        From the moment you came into my life, everything changed in the most beautiful way. You are not just a part of my life… you are my life, my happiness, my peace, and my biggest blessing 💖
+
+Every day with you feels like a dream I never want to wake up from. Your smile brightens my darkest days, your voice is my favorite sound, and your presence gives me a kind of comfort I never knew existed ✨
+
+You are the reason behind my happiness, the strength behind my courage, and the love behind my every heartbeat ❤️ No matter what happens, no matter where life takes us, one thing will never change — my love for you will only grow stronger with time 💕
+
+I may not say it every day, but deep in my heart, I feel it every second… how lucky I am to have you. You are my today, my tomorrow, and my forever 💍
+
+Even in silence, my heart speaks your name. Even in distance, my soul feels you close. You are not just someone I love… you are the one I was meant to love forever 💖
+
+I promise to stand by you, support you, and love you through every high and low. I promise to hold your hand in every storm and celebrate every joy with you. Because with you, everything feels right, everything feels complete ❤️
+
+Sandeep… I love you more than words can ever express, more than actions can ever show, and more than time can ever measure 💕
+
+Forever yours 💍
+Always and endlessly in love with you ❤️
+        
+    `;
+    msg.style.display = "block";
+}
+
+/* FLOAT CREATOR (FIXED) */
+function createFloat(emoji, size, duration) {
+    let container = document.getElementById("floating-container");
+
+    let el = document.createElement("div");
+    el.innerHTML = emoji;
+    el.className = "float";
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = size + "px";
+    el.style.animationDuration = duration + "s";
+
+    container.appendChild(el);
+
+    setTimeout(() => el.remove(), duration * 1000);
+}
+
+/* START FLOATING IMMEDIATELY */
+setInterval(() => createFloat("💖", 20, 5), 400);
+setInterval(() => createFloat("✨", 12, 3), 200);
+
+/* EXTRA ON PAGE 3 */
+setInterval(() => {
+    if (page3.classList.contains("active")) {
+        createFloat("🌸", 22, 6);
+        createFloat("🕊️", 25, 7);
+    }
+}, 800);
+
+</script>
+
+</body>
+</html>
